@@ -1,0 +1,335 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #131b21;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+}
+
+/* Mobile centering stability */
+body{
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+img, svg{ max-width: 100%; height: auto; display: block; }
+
+/* =========================
+   MAIN STAGE
+   ========================= */
+.container{
+  min-height: 100svh;          /* stable viewport height on mobile */
+  min-height: 100dvh;          /* modern browsers */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+#flower-frame {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+#lily-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#sparkles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 200, 235, 0.85);
+  filter: blur(0.2px);
+  opacity: 0;
+}
+
+/* Hide main content until login */
+.is-locked {
+  visibility: hidden;
+}
+
+/* =========================
+   LOGIN OVERLAY (OPAQUE)
+   ========================= */
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0b0f13; /* fully opaque */
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(92vw, 380px);
+  border-radius: 18px;
+  border: 1px solid rgba(216, 159, 201, 0.20);
+  background: rgba(18, 24, 30, 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.55);
+  padding: 18px 18px 16px;
+}
+
+.login-title {
+  color: rgba(216, 159, 201, 0.95);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.login-subtitle {
+  margin-top: 6px;
+  color: rgba(255,255,255,0.72);
+  font-size: 13px;
+}
+
+.login-form {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.login-input {
+  border-radius: 12px;
+  border: 1px solid rgba(216, 159, 201, 0.25);
+  background: rgba(10, 14, 18, 0.75);
+  color: rgba(255,255,255,0.92);
+  padding: 12px 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+.login-input:focus {
+  border-color: rgba(216, 159, 201, 0.55);
+}
+
+.login-btn {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 12px;
+  background: rgba(216, 159, 201, 0.95);
+  color: #111;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.login-btn:active {
+  transform: translateY(1px);
+}
+
+.login-error {
+  min-height: 18px;
+  color: rgba(255, 120, 160, 0.95);
+  font-size: 12px;
+}
+
+/* =========================
+   MODAL LETTER
+   ========================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: none;
+}
+
+.modal.is-open {
+  display: block;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+}
+
+.modal-card {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 560px);
+  border-radius: 18px;
+  border: 1px solid rgba(216, 159, 201, 0.22);
+  background: rgba(15, 20, 24, 0.78);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 60px rgba(0,0,0,0.45);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(216, 159, 201, 0.14);
+}
+
+.modal-title {
+  color: rgba(216, 159, 201, 0.95);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.modal-close {
+  border: 0;
+  background: transparent;
+  color: rgba(255,255,255,0.75);
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-body {
+  padding: 14px 16px 16px;
+  color: rgba(255,255,255,0.92);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* =========================
+   FOOTER + OPEN BUTTON
+   ========================= */
+.footer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  z-index: 5;
+}
+
+.open-btn {
+  border: 1px solid rgba(216, 159, 201, 0.25);
+  background: rgba(15, 20, 24, 0.55);
+  color: rgba(216, 159, 201, 0.95);
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 800;
+  backdrop-filter: blur(10px);
+}
+
+.open-btn:active {
+  transform: translateY(1px);
+}
+
+.footer p {
+  margin: 0;
+  color: #d89fc9;
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* =========================
+   YOUR EXISTING "HIDE UNTIL ANIMATED" RULES
+   ========================= */
+#Footer_group_1_,
+[id^=PinkFlowerGroup],
+[id^=BaseGroup] path,
+[id^=LeafGroup] path,
+path[id^=Stroke],
+g[id^=BudGroup] g[id^=BudGroup] g[id^=Bud],
+#Bud8_1_,
+#Bud10_1_,
+#Bud23_1_,
+#Bud26_1_,
+[id^=Dots],
+[id^=Flourish] {
+  visibility: hidden;
+}
+
+/* === Bouquet stacking container === */
+.bouquet-wrap{
+  position: relative;
+  width: min(720px, 92vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+
+/* inline frame sits on top */
+#flowerFrame{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* lilies image sits in the middle under the frame */
+.lilies-overlay{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+
+  /* LIVE EFFECT ONLY ON LILIES */
+  transform-origin: 50% 55%;
+  animation:
+    liliesFloat 4.6s ease-in-out infinite,
+    liliesPulse 2.8s ease-in-out infinite;
+  filter:
+    drop-shadow(0 0 16px rgba(255,170,210,0.18))
+    drop-shadow(0 0 36px rgba(255,170,210,0.10));
+}
+
+/* optional: shimmer sweep ONLY across lilies */
+.lilies-overlay::after{ content:none; } /* (img can't have ::after) */
+
+/* so use a shimmer overlay div instead */
+.bouquet-wrap .lilies-shimmer{
+  position:absolute;
+  inset:0;
+  z-index: 2; /* over lilies */
+  pointer-events:none;
+  background: linear-gradient(120deg,
+    rgba(255,255,255,0) 35%,
+    rgba(255,255,255,0.18) 45%,
+    rgba(255,255,255,0) 55%);
+  mix-blend-mode: screen;
+  transform: translateX(-60%) rotate(-8deg);
+  animation: shimmer 3.6s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes liliesFloat{
+  0%,100% { transform: translateY(0px) rotate(-0.35deg); }
+  50%     { transform: translateY(-7px) rotate(0.35deg); }
+}
+
+@keyframes liliesPulse{
+  0%,100% { transform: scale(1) translateY(0px); }
+  50%     { transform: scale(1.018) translateY(-2px); }
+}
+
+@keyframes shimmer{
+  0%   { opacity: 0; transform: translateX(-70%) rotate(-8deg); }
+  18%  { opacity: 1; }
+  50%  { opacity: .75; transform: translateX(10%) rotate(-8deg); }
+  70%  { opacity: 0; }
+  100% { opacity: 0; transform: translateX(40%) rotate(-8deg); }
+}
